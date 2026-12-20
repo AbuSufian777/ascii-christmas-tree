@@ -8,7 +8,8 @@ Every character is a point on a cone in 3D space. My own small
 projection maths (no 3D library) rotates it with perspective and
 depth shading — near branches are bigger and brighter, far branches
 darker. It grows step by step: trunk → branches → snow → lights →
-ornaments → star, with falling snow and a starry black sky.
+ornaments → gift boxes → star, under red aurora ribbons, shooting
+stars, falling snow and a starry black sky.
 
 ![3D red ASCII Christmas tree preview](assets/preview.png)
 
@@ -19,10 +20,24 @@ ornaments → star, with falling snow and a starry black sky.
 **https://abusufian777.github.io/ascii-christmas-tree/**
 
 - **Drag** the tree with mouse or finger to spin it yourself
-  (it also rotates slowly by itself)
+  (it also rotates slowly by itself), and move the mouse for
+  a gentle **parallax** lean
+- **Click / tap the sky** for an ASCII **firework** burst
 - **Replay** grows a brand-new tree (new random decorations)
 - **Snow: On/Off** toggles the falling snow
 - **Pause / Play** freezes the animation
+- **✨ Lights** cycles the light pattern: twinkle → steady → chase
+  (a bright wave running up the tree)
+- **🔔 Sound** plays a soft chime melody generated with WebAudio
+  (off by default, no audio files)
+- **🔗 Share** shares or copies the link, **⛶ Fullscreen** fills
+  the screen
+- A typing **greeting** and a live **Christmas countdown** sit
+  above the tree
+- **Keyboard:** ← → ↑ ↓ spin, R replay, S snow, L lights,
+  F fullscreen, Space pause
+- On slow devices a small performance guard automatically draws
+  fewer points, snowflakes and stars, then recovers when it can
 
 Pure HTML, CSS and JavaScript on a `<canvas>`. No libraries,
 no tracking, works offline after loading. People who prefer
@@ -61,7 +76,9 @@ node tests/tree.test.js              # JavaScript logic tests
 
 The tests check the 3D cone shape, the star position, seeded
 randomness (same seed = same tree), the growth-stage order,
-perspective projection, rotation, depth shading and snow movement.
+perspective projection, rotation, depth shading, snow movement,
+gift boxes, light patterns, shooting stars, fireworks, the
+Christmas countdown and the performance guard.
 
 ## How it works
 
@@ -79,6 +96,11 @@ perspective projection, rotation, depth shading and snow movement.
 - Growth is one `progress` value from 0 to 1; each kind of point
   appears at its own stage, and the branches grow bottom-up.
 - Lights cycle through red, gold and white, so the string twinkles.
+- Gift boxes are small 3D cubes of characters on the snow, so they
+  rotate together with the tree. Aurora ribbons, shooting stars
+  and click fireworks are drawn on the same canvas.
+- The chime melody is my own little pentatonic tune, generated
+  note by note with WebAudio — nothing is downloaded.
 
 ## Project structure
 

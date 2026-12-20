@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>3D ASCII Christmas Tree — Red Theme</title>
-<meta name="description" content="A rotating 3D Christmas tree made only from ASCII characters, in a red, white and black theme. Drag to spin it. It grows in stages with snow, twinkling lights, ornaments and a glowing star.">
+<meta name="description" content="A rotating 3D Christmas tree made only from ASCII characters, in a red, white and black theme. Drag to spin, click for fireworks, aurora sky, gift boxes, light patterns, soft chimes and a Christmas countdown.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,13 +13,16 @@
     <h1>🎄 3D ASCII Christmas Tree</h1>
     <p class="tagline">A Christmas tree made only from text characters,
       floating in 3D — red, white and black. Watch it grow: trunk,
-      branches, snow, lights, ornaments, star.</p>
-    <p class="hint">🖱️ Drag the tree to spin it · it also rotates by itself</p>
+      branches, snow, lights, ornaments, gifts, star.</p>
+    <p class="greeting" id="greeting" aria-live="polite">Merry Christmas!</p>
+    <p class="countdown" id="countdown">🎄 Christmas is coming…</p>
+    <p class="hint">🖱️ Drag to spin · click/tap the sky for fireworks ·
+      move the mouse for parallax</p>
   </header>
 
   <section class="stage" aria-label="Animated 3D ASCII Christmas tree">
     <canvas id="scene" role="img"
-      aria-label="Rotating 3D Christmas tree drawn with red ASCII characters, with falling snow and twinkling lights. Drag to spin."></canvas>
+      aria-label="Rotating 3D Christmas tree drawn with red ASCII characters, aurora sky, gift boxes, falling snow and twinkling lights. Drag to spin, click for fireworks."></canvas>
     <noscript><p class="noscript">Turn on JavaScript to see the tree grow,
       or run the Python version: <code>python3 christmas_tree.py</code></p></noscript>
   </section>
@@ -28,7 +31,13 @@
     <button id="replay" type="button">↻ Replay (new tree)</button>
     <button id="snowToggle" type="button" aria-pressed="true">Snow: On</button>
     <button id="pauseToggle" type="button">Pause</button>
+    <button id="lightsToggle" type="button">✨ Lights: Twinkle</button>
+    <button id="soundToggle" type="button" aria-pressed="false">🔕 Sound: Off</button>
+    <button id="shareButton" type="button">🔗 Share</button>
+    <button id="fullscreenButton" type="button">⛶ Fullscreen</button>
   </nav>
+  <p class="keys">Keyboard: ← → ↑ ↓ spin · R replay · S snow ·
+    L lights · F fullscreen · Space pause</p>
 
   <footer>
     <p>Made by <a href="https://github.com/AbuSufian777">Abu Sufian</a>
@@ -37,6 +46,7 @@
       maths — no libraries, no tracking.</p>
   </footer>
 </main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 </body>
 </html>

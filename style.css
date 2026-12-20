@@ -147,3 +147,76 @@ footer a:hover {
     transition: none;
   }
 }
+
+/* Advanced edition: greeting, countdown, keys hint, toast. */
+.greeting {
+  margin: 12px 0 2px;
+  min-height: 1.5em;
+  font-size: clamp(1.15rem, 3.4vw, 1.5rem);
+  font-weight: 700;
+  color: #ffd60a;
+  text-shadow: 0 0 14px rgba(255, 45, 45, 0.65);
+}
+
+.greeting::after {
+  content: "▌";
+  color: #ff2d2d;
+  animation: caretBlink 0.9s steps(1) infinite;
+}
+
+@keyframes caretBlink {
+  50% { opacity: 0; }
+}
+
+.countdown {
+  margin: 2px 0 0;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.4px;
+}
+
+.keys {
+  margin: 0;
+  color: #a97a7a;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.stage:fullscreen {
+  height: 100%;
+  border: none;
+  border-radius: 0;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translate(-50%, 16px);
+  max-width: min(92vw, 520px);
+  padding: 11px 18px;
+  border: 1px solid #8f1d1d;
+  border-radius: 999px;
+  background: rgba(26, 5, 5, 0.94);
+  color: #ffffff;
+  font-size: 0.95rem;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 10;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .greeting::after {
+    animation: none;
+  }
+  .toast {
+    transition: none;
+  }
+}
