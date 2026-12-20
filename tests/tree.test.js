@@ -134,4 +134,100 @@ check("snow falls and wraps back to the top", () => {
   assert.ok(flakes[0].y < 0, "flake should wrap to top");
 });
 
+check("gift boxes sit on the snow around the trunk", () => {
+  const gifts = tree.makeTree3D(42).filter((p) =>
+    p.kind.startsWith("gift"));
+  assert.ok(gifts.length > 80, "expected gift points, got " + gifts.length);
+  const kinds = new Set(gifts.map((p) => p.kind));
+  assert.ok(kinds.has("gift_red") && kinds.has("gift_ribbon"));
+  gifts.forEach((p) => {
+    assert.ok(p.y >= -0.31 && p.y < 0.05, "gift off the ground: " + p.y);
+    assert.ok(Math.hypot(p.x, p.z) > 0.3, "gift inside the trunk");
+  });
+  // Gifts appear late in the growth, before the star.
+  assert.ok(!tree.visibleKinds(0.7).gift_red);
+  assert.ok(tree.visibleKinds(0.88).gift_red);
+  assert.ok(!tree.visibleKinds(0.88).star);
+});
+
+check("light patterns: steady fixed, twinkle cycles, chase waves", () => {
+  const point = { ch: "•", kind: "light", phase: 1, y: 0.5 };
+  assert.strictEqual(
+    tree.cellColour(point, 0, "steady"),
+    tree.cellColour(point, 9, "steady"));
+  assert.notStrictEqual(
+    tree.cellColour(point, 0, "twinkle"),
+    tree.cellColour(point, 1, "twinkle"));
+  // Chase: a higher light is at a different step of the wave.
+  const low = { ch: "•", kind: "light", phase: 0, y: 0.05 };
+  const high = { ch: "•", kind: "light", phase: 0, y: 0.95 };
+  assert.notStrictEqual(
+    tree.cellColour(low, 0, "chase"),
+    tree.cellColour(high, 0, "chase"));
+  assert.deepStrictEqual(tree.LIGHT_MODES, ["twinkle", "steady", "chase"]);
+  [0, 500, 2000, 7000].forEach((t) => {
+    tree.LIGHT_MODES.forEach((mode) => {
+      const b = tree.lightBrightness(point, t, mode);
+      assert.ok(b >= 0.2 && b <= 1, mode + " brightness out of range");
+    });
+  });
+  assert.strictEqual(tree.lightBrightness(point, 123, "steady"), 0.9);
+});
+
+check("shooting stars move and expire", () => {
+  const rng = tree.makeRandom(5);
+  let stars = [tree.makeShootingStar(rng)];
+  const startX = stars[0].x;
+  stars = tree.moveShootingStars(stars, 0.2);
+  assert.strictEqual(stars.length, 1);
+  assert.notStrictEqual(stars[0].x, startX);
+  stars = tree.moveShootingStars(stars, 5);
+  assert.strictEqual(stars.length, 0, "old shooting star should expire");
+});
+
+check("fireworks burst out, fall, and fade away", () => {
+  let sparks = tree.makeFirework(100, 100, tree.makeRandom(9));
+  assert.ok(sparks.length >= 30);
+  sparks.forEach((s) => assert.strictEqual(s.x, 100));
+  const speeds = sparks.map((s) => Math.hypot(s.vx, s.vy));
+  assert.ok(Math.max(...speeds) > 80, "sparks should fly out fast");
+  sparks = tree.moveFireworks(sparks, 0.3);
+  assert.ok(sparks.length > 0);
+  assert.ok(sparks.some((s) => s.x !== 100 || s.y !== 100));
+  sparks = tree.moveFireworks(sparks, 5);
+  assert.strictEqual(sparks.length, 0, "sparks should all fade");
+});
+
+check("christmas countdown knows the day and the wait", () => {
+  const day = tree.christmasCountdown(new Date(2026, 11, 25, 10, 0, 0));
+  assert.ok(day.isToday);
+  assert.ok(tree.countdownText(new Date(2026, 11, 25, 10, 0, 0))
+    .includes("today"));
+  const before = tree.christmasCountdown(new Date(2026, 11, 20, 0, 0, 0));
+  assert.strictEqual(before.days, 5);
+  assert.strictEqual(before.hours, 0);
+  // After Christmas it counts to next year, never negative.
+  const after = tree.christmasCountdown(new Date(2026, 11, 26, 0, 0, 0));
+  assert.ok(after.days > 360 && after.days < 366);
+  assert.ok(tree.countdownText(new Date(2026, 0, 1)).startsWith("🎄"));
+});
+
+check("performance guard steps quality down and up", () => {
+  assert.strictEqual(tree.nextQuality(2, 20), 1, "slow -> step down");
+  assert.strictEqual(tree.nextQuality(1, 20), 0);
+  assert.strictEqual(tree.nextQuality(0, 20), 0, "never below low");
+  assert.strictEqual(tree.nextQuality(0, 60), 1, "fast -> step up");
+  assert.strictEqual(tree.nextQuality(2, 60), 2, "never above high");
+  assert.strictEqual(tree.nextQuality(1, 45), 1, "fine fps -> stay");
+  // Lower quality really draws fewer points/snow/stars.
+  assert.ok(tree.QUALITY_LEVELS[0].pointStep >
+            tree.QUALITY_LEVELS[2].pointStep);
+  assert.ok(tree.QUALITY_LEVELS[0].snow < tree.QUALITY_LEVELS[2].snow);
+});
+
+check("greetings exist for the typing animation", () => {
+  assert.ok(tree.GREETINGS.length >= 3);
+  tree.GREETINGS.forEach((g) => assert.ok(g.length > 5));
+});
+
 console.log("\n" + passed + " tests passed");
