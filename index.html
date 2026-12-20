@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D ASCII Christmas Tree — Red Theme</title>
+<meta name="description" content="A rotating 3D Christmas tree made only from ASCII characters, in a red, white and black theme. Drag to spin it. It grows in stages with snow, twinkling lights, ornaments and a glowing star.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+  <header>
+    <h1>🎄 3D ASCII Christmas Tree</h1>
+    <p class="tagline">A Christmas tree made only from text characters,
+      floating in 3D — red, white and black. Watch it grow: trunk,
+      branches, snow, lights, ornaments, star.</p>
+    <p class="hint">🖱️ Drag the tree to spin it · it also rotates by itself</p>
+  </header>
+
+  <section class="stage" aria-label="Animated 3D ASCII Christmas tree">
+    <canvas id="scene" role="img"
+      aria-label="Rotating 3D Christmas tree drawn with red ASCII characters, with falling snow and twinkling lights. Drag to spin."></canvas>
+    <noscript><p class="noscript">Turn on JavaScript to see the tree grow,
+      or run the Python version: <code>python3 christmas_tree.py</code></p></noscript>
+  </section>
+
+  <nav class="controls" aria-label="Tree controls">
+    <button id="replay" type="button">↻ Replay (new tree)</button>
+    <button id="snowToggle" type="button" aria-pressed="true">Snow: On</button>
+    <button id="pauseToggle" type="button">Pause</button>
+  </nav>
+
+  <footer>
+    <p>Made by <a href="https://github.com/AbuSufian777">Abu Sufian</a>
+      · CSE Student | Open Learner · Dhaka</p>
+    <p class="small">Pure HTML, CSS and JavaScript. My own 3D projection
+      maths — no libraries, no tracking.</p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

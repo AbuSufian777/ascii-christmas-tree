@@ -1,0 +1,149 @@
+/* 3D ASCII Christmas Tree - page style. Red / white / black theme. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #000000;
+  color: #ffffff;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.page {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 20px 16px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+header {
+  text-align: center;
+}
+
+h1 {
+  margin: 6px 0 4px;
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  text-shadow: 0 0 18px rgba(255, 45, 45, 0.55);
+}
+
+.tagline {
+  margin: 0;
+  color: #f3c1c1;
+  max-width: 560px;
+}
+
+.hint {
+  margin: 8px 0 0;
+  color: #ff8a7a;
+  font-size: 0.95rem;
+}
+
+.stage {
+  width: 100%;
+  height: min(68vh, 640px);
+  min-height: 420px;
+  border: 1px solid #5c1414;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000000;
+  box-shadow: 0 12px 40px rgba(255, 0, 0, 0.18);
+}
+
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none; /* dragging spins the tree, page does not scroll */
+}
+
+.stage canvas:active {
+  cursor: grabbing;
+}
+
+.noscript {
+  padding: 24px;
+  text-align: center;
+  color: #ffd60a;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.controls button {
+  appearance: none;
+  border: 1px solid #8f1d1d;
+  background: #1a0505;
+  color: #ffffff;
+  font-size: 1rem;
+  padding: 10px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.controls button:hover {
+  background: #3d0a0a;
+}
+
+.controls button:active {
+  transform: scale(0.97);
+}
+
+.controls button:focus-visible {
+  outline: 2px solid #ff2d2d;
+  outline-offset: 2px;
+}
+
+footer {
+  text-align: center;
+  color: #d8a7a7;
+  font-size: 0.95rem;
+}
+
+footer p {
+  margin: 2px 0;
+}
+
+footer a {
+  color: #ff5a4e;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+.small {
+  font-size: 0.85rem;
+  color: #a97a7a;
+}
+
+@media (max-width: 560px) {
+  .stage {
+    height: 60vh;
+    min-height: 380px;
+  }
+
+  .controls button {
+    padding: 9px 14px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .controls button {
+    transition: none;
+  }
+}
