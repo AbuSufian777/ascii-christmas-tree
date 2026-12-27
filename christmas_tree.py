@@ -15,6 +15,7 @@ Only the Python standard library is used. No internet, no files.
 """
 
 import argparse
+import math
 import random
 import sys
 import time
@@ -108,12 +109,19 @@ def make_tree(seed=42):
     return grid
 
 
+def clean_progress(progress):
+    if math.isnan(progress):
+        return 0.0
+    return max(0.0, min(1.0, progress))
+
+
 def visible_kinds(progress):
     """
     Which parts are shown at a growth progress from 0.0 to 1.0.
     Order: trunk -> foliage -> snow -> lights -> ornaments -> star.
     Foliage also grows row by row, handled in render().
     """
+    progress = clean_progress(progress)
     kinds = set()
     if progress > 0.02:
         kinds.add("trunk")
@@ -132,6 +140,7 @@ def visible_kinds(progress):
 
 def foliage_rows_shown(progress):
     """How many foliage rows have grown (from the bottom up)."""
+    progress = clean_progress(progress)
     if progress <= 0.10:
         return 0
     part = min(1.0, (progress - 0.10) / 0.45)
