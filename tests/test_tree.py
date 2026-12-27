@@ -91,6 +91,14 @@ class TestGrowthStages(unittest.TestCase):
         text = tree.render(tree.make_tree(42), 0.3, 0, colour=False)
         self.assertNotIn("★", text)
 
+    def test_progress_outside_range_is_clamped(self):
+        self.assertEqual(tree.visible_kinds(-1.0), set())
+        self.assertIn("star", tree.visible_kinds(2.0))
+        self.assertEqual(tree.foliage_rows_shown(-1.0), 0)
+        self.assertEqual(tree.foliage_rows_shown(2.0), tree.ROWS)
+        self.assertEqual(tree.visible_kinds(float("nan")), set())
+        self.assertEqual(tree.foliage_rows_shown(float("inf")), tree.ROWS)
+
     def test_light_colour_changes_with_tick(self):
         cell = {"ch": "•", "kind": "light", "phase": 0}
         self.assertNotEqual(tree.cell_colour(cell, 0),
