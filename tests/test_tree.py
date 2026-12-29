@@ -99,6 +99,16 @@ class TestGrowthStages(unittest.TestCase):
         self.assertEqual(tree.visible_kinds(float("nan")), set())
         self.assertEqual(tree.foliage_rows_shown(float("inf")), tree.ROWS)
 
+    def test_progress_must_be_a_number(self):
+        self.assertEqual(tree.clean_progress("half"), 0.0)
+        self.assertEqual(tree.clean_progress(True), 0.0)
+        self.assertEqual(tree.clean_progress(None), 0.0)
+
+    def test_animate_rejects_bad_seconds(self):
+        for bad in (0, -1, float("nan"), "6"):
+            with self.assertRaises(ValueError):
+                tree.animate(tree.make_tree(42), bad)
+
     def test_light_colour_changes_with_tick(self):
         cell = {"ch": "•", "kind": "light", "phase": 0}
         self.assertNotEqual(tree.cell_colour(cell, 0),
