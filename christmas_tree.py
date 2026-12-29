@@ -110,6 +110,8 @@ def make_tree(seed=42):
 
 
 def clean_progress(progress):
+    if isinstance(progress, bool) or not isinstance(progress, (int, float)):
+        return 0.0
     if math.isnan(progress):
         return 0.0
     return max(0.0, min(1.0, progress))
@@ -178,6 +180,10 @@ def render(grid, progress=1.0, tick=0, colour=True):
 
 def animate(grid, seconds=6.0):
     """Play the growing animation, then twinkle until Ctrl+C."""
+    if isinstance(seconds, bool) or not isinstance(seconds, (int, float)):
+        raise ValueError("seconds must be a positive number")
+    if not math.isfinite(seconds) or seconds <= 0:
+        raise ValueError("seconds must be a positive number")
     start = time.time()
     tick = 0
     try:
